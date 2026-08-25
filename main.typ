@@ -48,13 +48,13 @@
 How long does DNA damage last? 
 Exogenous and endogenous mutagens create bulky adducts, chemical modifications, and single- or double-stranded DNA breaks. 
 These lesions might be bypassed by error-prone polymerases or improperly repaired, leaving behind mutations.
-A phenomenon called "lesion segregation," in which DNA lesions evade repair and persist for multiple cell divisions, was recently documented in tumors and healthy somatic tissues from mice and humans, respectively. 
-Persistent lesions serve as templates for multiple rounds of error-prone translesion synthesis, generating multi-allelic variants (MAVs).
+A phenomenon called "lesion segregation," in which DNA lesions evade repair and persist for multiple cell divisions, has been documented in tumors and healthy somatic tissues from mice and humans, respectively. 
+Persistent lesions serve as templates for multiple rounds of error-prone replication, generating multi-allelic variants (MAVs).
 By reanalyzing sequencing data from a large #cel mutagenesis experiment, we observed robust evidence for MAVs at a small fraction (\~0.2%) of mutated sites in strains treated with alkylating agents. 
 Because each strain was derived from a single F1 animal — the offspring of a mutagenized P0 — all mutations should be biallelic. 
-The presence of a third allele implies that a DNA lesion was transmitted to the F1 zygote, evaded repair for at least four embryonic cell divisions, and was repeatedly bypassed by error-prone polymerases during gametogenesis. 
-Gametic mosaicism then manifests as multi-allelism in the sequenced progeny of those F1s. 
-Given the developmental lineage of #cel, we suspect that many more lesions are inherited than is suggested by MAV prevalence.
+The presence of a third allele implies that a DNA lesion was transmitted to the F1 zygote, evaded repair, and was repeatedly bypassed by error-prone polymerases during embryogenesis and gametogenesis. 
+Gametic mosaicism then manifested as multi-allelism in the sequenced progeny of those F1s. 
+We suspect that many more lesions are inherited than is suggested by MAV prevalence.
 // Unlike prior reports of transgenerational DNA damage, in which inherited lesions trigger epigenetic responses that eventually cause embryonic lethality, 
 Our results demonstrate that inherited DNA lesions serve as durable templates for new, heritable variation in #cel. 
 // Inherited DNA lesions may be an underappreciated source of mosaicism and genetic diversity in humans and other metazoans.
@@ -65,9 +65,9 @@ Myriad sources of damage leave behind lesions on DNA molecules.
 While many lesions are efficiently repaired, others survive long enough to be encountered by DNA polymerases during cell division.
 These high-fidelity polymerases are often unable to replicate across lesions, triggering the recruitment of specialized translesion synthesis (TLS) polymerases @Sale2013-gj @Minocha2026-bv @Waters2009-wc.
 Owing to their unique structural features, including large, accommodating active sites and a lack of exonuclease proofreading abilities, TLS polymerases are capable of synthesizing over DNA adducts, abasic sites, and other lesions that might normally lead to polymerase stalling and replication fork collapse @Gyure2023-ni @Kusumoto2002-re @Haracska2000-ac @Fischhaber2002-rz @Prakash2005-od.
-However, the permissive nature of TLS polymerases comes at a cost.
-Translesion synthesis occurs with low fidelity, and incorrect nucleotides are frequently incorporated opposite lesions  @Matsuda2001-ud @Vaisman2017-jw @Waters2009-wc.
-TLS polymerases also introduce new mutations downstream from lesions in a process called "collateral mutagenesis" @Poti2022-ms @Spisak2025-pk @Anderson2024-fl.
+However, the permissive nature of translesion synthesis comes at a cost.
+While many TLS polymerases are highly specialized — and replicate across their cognate lesions with relatively high fidelity — TLS is more error-prone than synthesis across undamaged DNA @Minocha2026-bv @Matsuda2001-ud @Vaisman2017-jw @Waters2009-wc.
+TLS polymerases may also introduce new mutations downstream from lesions in a process called "collateral mutagenesis" @Poti2022-ms @Spisak2025-pk @Anderson2024-fl.
 
 === Lesion segregation and multi-allelic mutations
 
@@ -82,15 +82,16 @@ Remarkably, some lesions can persist for years in human blood, liver and bronchi
 ) <fig-1>
 
 === A large-scale mutagenesis experiment in #cel
-In 2020, Volkova _et al._ @Volkova2020-gt mutagenized 54 _Caenorhabditis elegans_ strains with 12 DNA damaging agents. 
+Previously, Volkova _et al._ @Volkova2020-gt mutagenized 54 _Caenorhabditis elegans_ strains with 12 DNA damaging agents. 
 Most of these strains harbored homozygous loss-of-function (LOF) alleles in genes related to DNA replication and repair, including translesion synthesis (e.g., _polk-1_) and nucleotide excision repair (e.g., _xpc-1_).  
 
 Here, we reanalyze sequencing data from these mutagenesis experiments and find compelling evidence for multi-allelic variants (MAVs) in many strains.
 We are confident that these MAVs are not due to sequencing errors or alignment artifacts.
 Instead, we believe that MAVs arise when a lesion occurs in a parental (P0) gamete, is transmitted to an F1 zygote, and persists  long enough during embryogenesis to serve as a template for the incorporation of multiple _de novo_ alleles. 
-Given the invariant developmental lineage of #cel @Sulston1977-gh @Sulston1983-zz, we estimate that an inherited lesion must persist for at least 5 embryonic F1 cell divisions in order to generate multi-allelism in the gametes of that F1. 
+Given the invariant developmental lineage of #cel @Sulston1977-gh @Sulston1983-zz, we estimate that an inherited lesion must persist for at least 5 embryonic F1 cell divisions in order to generate multi-allelism in the gametes of that F1.
+However, lesions need only segregate unrepaired for a single cell division to generate biallelic _de novo_ mutations in the F1 germline.
 Certain mutagens appear to cause greater levels of multi-allelism than others, though the stochastic nature of post-zygotic lesion segregation and the effects of survivor bias make it difficult to confidently interpret these differences.
-Nevertheless, our results demonstrate that DNA damage can persist from generation to generation in #cel. 
+Nevertheless, our results suggest that DNA damage can persist from generation to generation in #cel. 
 These persistent lesions become potent engines of mutagenesis, influencing the genetic diversity of future generations long after they arise.
 
 // While the presence of sperm-derived DNA damage in the early embryo is not new (https://www.pnas.org/doi/epdf/10.1073/pnas.76.1.435), we demonstrate that the consequences of embryonic repair (or lack thereof) are easily and readily detectable.
@@ -106,8 +107,9 @@ In #vlk, 54 strains of _Caenorhabditis elegans_ nematodes were either a) maintai
   inset: 8pt,
   radius: 4pt,
   [*#underline[Box 1]: Mutagenesis strategy in Volkova et al. (2020)*.
-P0 hermaphrodites were treated with twelve genotoxins, including alkylating agents, gamma radiation, and UV.
+P0 hermaphrodites were treated with twelve genotoxins, including alkylating agents, gamma radiation, and UV-B.
 In most experiments, L4 or young adult (YA) worms were treated with the genotoxin of interest, allowed to recover for 24 hours, and transferred to fresh plates.
+After 6 hours of egg-laying, P0 adults were removed.
 Two F1 animals at the L4 stage (the offspring of the mutagenized P0s) were transferred to individual plates and allowed to proliferate. 
 A single one of these F1 lines was then expanded and used for DNA extraction and sequencing.
 Typically, three replicate lines were created for each genotoxin/genotype experiment.]
@@ -122,7 +124,7 @@ As it’s succinctly described in #vlk:
 "_The zygotes which lead to the F1 generation provide a single cell bottleneck where mutations of exposed male and female germ cells are fixed before being clonally amplified during #cel development and passed on to the next generation in a Mendelian ratio._"]
 
 After genotoxin treatment and sequencing, #vlk performed read alignment and called single-nucleotide, insertion/deletion (indel), and structural variants (SVs).
-In total, the authors identified 135,348 high-confidence _de novo_ single-nucleotide variants (SNVs) in 54 strains treated with genotoxins or maintained in M.A. experiments (@fig-2).
+In total, the authors identified 135,348 high-confidence _de novo_ single-nucleotide variants (SNVs) in 2,717 strains treated with genotoxins or maintained in M.A. experiments (@fig-2).
 Here, we limit our analyses to the subset of SNVs observed in strains treated with three alkylating agents: dimethyl sulfate (DMS), ethyl methanesulfonate (EMS), and methyl methanesulfonate (MMS).
 We chose these genotoxins for three reasons: first, because they primarily generated single-nucleotide and multi-nucleotide (as opposed to indel or SV) mutations; second, because they were among the most potent mutagens used in the study; and third, because worms treated with these three genotoxins were mutagenized at the same life stage (young adult; YA). 
 We further filtered the SNVs in DMS, EMS, and MMS-treated strains to remove variants in annotated low-complexity sequences (*Materials and Methods*), producing a final callset of 68,796 alkylation-induced SNVs (@fig-2).
@@ -143,7 +145,7 @@ We found almost a thousand ostensibly biallelic SNVs with at least one read supp
 To obtain a high-confidence MAV callset, we required candidate MAVs to be supported by at least 3 sequencing reads, leaving us with 139 MAVs out of 68,796 total SNVs (\~0.2%).
 
 The #vlk strains were sequenced with two different Illumina platforms (HiSeq 2000 and HiSeq X Ten).
-Nearly all of the strains processed on the HiSeq X Ten were sequenced to an average of \~30X depth, while those processed on HiSeq 2000 were sequenced to an average of \~80X (#link(<fig-s1>)[Supplementary Figure 1]).
+Nearly all of the strains processed on the HiSeq X Ten were sequenced to an average of \~30X depth, while those processed on HiSeq 2000 were sequenced to an average of \~90X (#link(<fig-s1>)[Supplementary Figure 1]).
 To determine whether sequencing coverage significantly affected our ability to detect MAVs, we randomly downsampled every strain to an average of \~30X (*Materials and Methods*).
 We detected 91 MAVs using the downsampled alignments, demonstrating that MAV detection requires relatively high sequencing depth, and suggesting the true number of MAVs in the #vlk strains is likely greater than our estimate here.
 
@@ -171,7 +173,7 @@ In a given strain, we asked whether there were 3+ sequencing reads supporting a 
 If so, we classified the site as an MAV. 
 
 We then calculated a null expectation for the number of MAVs we'd expect to see in a given strain due to sequencing error, alignment artifacts, and so on.
-For a given strain with $S$ ostensibly biallelic SNVs, we randomly sampled a different strain's read alignments (from the complete collection of $n$ = 2,712 strains, excluding those with the same genotype as the focal strain, as some _de novo_ mutations may have fixed in a strain prior to genotoxin treatment).
+For a given strain with $S$ ostensibly biallelic SNVs, we randomly sampled a different strain's read alignments (from the complete collection of $n$ = 2,717 strains, excluding those with the same genotype as the focal strain, as some _de novo_ mutations may have fixed in a strain prior to genotoxin treatment).
 We then used that random strain's alignments to calculate evidence for multi-allelism at each of the $S$ variants in the original strain.
 Since a random strain should be homozygous for the reference allele at every variant observed in the focal strain, we considered any non-reference evidence to be evidence for a "spurious" MAV.
 We repeated this process (randomly sampling a different strain's alignments and re-calculating evidence for spurious MAVs) 100 times.
@@ -198,6 +200,8 @@ Because many of the strains in #vlk were barcoded and sequenced in multiplexed I
 We found no evidence that the "extra" alleles at MAVs were present in other strains, indicating that index hopping was unlikely to explain multi-allelism at SNVs.
 Finally, we observed similar levels of strand bias at empirical MAVs and biallelic SNVs ($chi^2$ $p = 0.37$; *Materials and Methods*).
 
+Given the mutation rate per cell division in #cel gametogenesis, 
+
 === All tested alkylating agents create multi-allelism
 
 Using our stringently filtered callset, we measured the degree to which different genotoxins generated multi-allelic variants.
@@ -206,18 +210,18 @@ A substantial fraction of DMS-induced SNVs were multi-allelic, as well (\~0.5%).
 Despite generating the largest number of SNVs overall, EMS generated relatively few MAVs (\~0.05%).
 It is challenging to attribute these differences in MAV enrichment to the characteristics of specific mutagens, however (see *Discussion*). 
 
-We provide a table of all observed MAVs observed in *Supplementary Table 1*.
-To confirm that our results were not affected by the methods used to call _de novo_ SNVs in #vlk, we also performed all analyses described above with a new SNV callset generated using DeepSomatic @Park2025-gs (*Materials and Methods*).
-Using these updated SNVs, we observed nearly-identical rates of multi-allelism — which were significantly higher than expected based on our random sampling approach — in strains treated with alkylating agents #link(<fig-s3>)[Supp. Fig. 3]).
-All other trends, including sequence complexity surrounding empirical and spurious MAVs, strand bias, and so on, were also extremely similar in our analyses using DeepSomatic SNVs.
+We provide a table of all observed MAVs observed in *Supplementary Table 1*, and have deposited interactive, self-contained HTML reports @Robinson2025-gg for each MAV on GitHub.
+// To confirm that our results were not affected by the methods used to call _de novo_ SNVs in #vlk, we also performed the analyses described above with an SNV callset generated using DeepSomatic @Park2025-gs (*Materials and Methods*).
+// Using these updated SNVs, we observed nearly-identical rates of multi-allelism — which were significantly higher than expected based on our random sampling approach — in strains treated with alkylating agents (#link(<fig-s3>)[Supp. Fig. 3]).
+// All other trends, including sequence complexity surrounding empirical and spurious MAVs, strand bias, and so on, were also extremely similar in our analyses using DeepSomatic SNVs.
 
 #figure(
   image("fig/Figure 4.png", width: 80%),
   caption: [*Enrichment of MAVs after treatment with three alkylating agents.*
   Using $n = 691$ strains treated with DMS, EMS, or MMS, we calculated the proportion of SNVs at which we observed 3 or more reads supporting a multi-allelic variant (MAV).
-  The total number of "empirical" MAVs we identified in strains treated with a given mutagen is shown as a black "plus" sign.
+  The total number of empirical MAVs we identified in strains treated with a given mutagen is shown as a black "plus" sign.
   We then performed 100 random sampling trials to obtain a null expectation for the number of observed MAVs (see #link(<box-2>, "Box 2")).
-  In each trial, we calculated the proportion of "spurious" MAVs identified across strains treated with the specified mutagen.
+  In each trial, we calculated the proportion of spurious MAVs identified across strains treated with the specified mutagen.
   The distribution of these spurious MAV proportions across 100 trials is shown using a colored jitterplot.
   
 ]
@@ -233,7 +237,7 @@ Let's first assume that genotoxin treatment occurs at the young adult stage (YA)
 
 #figure(
   image("fig/Figure 5.png", width:90%), caption: 
-  [*Lesions must segregate unrepaired into the $P_4$ cell to generate multi-allelism.*
+  [*Lesions must segregate unrepaired into the $Z_2$ or $Z_3$ cell to generate multi-allelism.*
   In this toy diagram, we track the fate of a single lesion-containing DNA strand during the first few cell divisions of #cel embryogenesis.
   *a)* Following genotoxin treatment in a young adult (YA) worm, a lesion (shown as a red triangle) is generated in a haploid gamete.
   Here, a lesion is created at an adenine on the reverse strand of a haploid sperm cell's genome.
@@ -243,7 +247,7 @@ Let's first assume that genotoxin treatment occurs at the young adult stage (YA)
   If the lesion-containing strand continues to segregate into germline progenitor cells ($P_2$, $P_3$, and $P_4$) without being repaired, it could template the incorporation of multiple unique derived alleles during gametogenesis.
   Here, the lesion templates the incorporation of a #wrong_c allele during the $P_3$ #sym.arrow $P_4$ division, and a #wrong_g allele during the $P_4$ #sym.arrow $Z_2 / Z_3$ division.
   // Critically, if the lesion-containing strand segregates into the $A B$ cell (or any of the non $P$-lineage cells), it could generate multi-allelism in the soma, but _not_ in the germline.
-  If the lesion templates the incorporation of an incorrect base but either a) segregates into the somatic lineage or b) undergoes error-free repair prior to the $P_4$ #sym.arrow $Z_2 / Z_3$ cell division, the F1's gametes will be mosaic for two alleles and mutation will appear biallelic in future generations (see inset).
+  If the lesion templates the incorporation of an incorrect base but either a) segregates into the somatic lineage or b) undergoes error-free repair prior to the $P_4$ #sym.arrow $Z_2 / Z_3$ cell division, the F1's gametes could be mosaic for two alleles, and the mutation would appear biallelic in future generations (see inset).
   In this toy example, we only depict the fate of the chromosome donated by the parental sperm cell.
   Recall that each cell also possesses a copy of the oocyte-derived chromosome — with a T:A base pair at the focal site — that contributes to the eventual population of F1 gametes.
 ]
@@ -253,11 +257,11 @@ Let's first assume that genotoxin treatment occurs at the young adult stage (YA)
 
 Let's next imagine that in the mutagenized P0, a mature, haploid sperm cell harbors a DNA lesion (@fig-5).
 After that sperm cell fertilizes an oocyte, what are the chances its lesion would persist long enough to create multi-allelism in the F1's gametes?
-To answer this question, we can take advantage of the fact that the #cel embryonic lineage is invariant and completely resolved @Sulston1977-gh @Sulston1983-zz.
+To answer this question, we can take advantage of the fact that the #cel embryonic lineage is essentially invariant and completely resolved @Sulston1977-gh @Sulston1983-zz.
 All #cel gametes are derived from a single germline progenitor cell called $P_4$.
 The $P_4$ cell divides to create $Z_2$ and $Z_3$, which localize to the gonad and give rise to all eventual sperm and oocytes @Hubbard2005-ky.
-At minimum, in order to generate multi-allelism, a lesion-containing strand would need to segregate into the $P_4$ cell without being repaired (@fig-5).
-If the lesion segregates into the somatic lineage or undergoes error-free repair prior to the $P_4 #sym.arrow Z_2 / Z_3$ cell division — and never templates the incorporation of an incorrect base — the F1 gametes will only possess a single allele at that site, and any evidence of an inherited lesion will be lost.
+At minimum, in order to generate multi-allelism, a lesion-containing strand would need to segregate into the $Z_2$ or $Z_3$ cell without being repaired (@fig-5).
+If the lesion segregates into the somatic lineage or undergoes error-free repair prior to the $P_4 #sym.arrow Z_2 / Z_3$ cell division — and never templates the incorporation of an incorrect base — the F1 gametes will only possess a single allele at that site, and any evidence of an inherited lesion will be lost (#link(<fig-s3>)[Supp. Fig. 3a]).
 But what happens if an incorrect base _is_ incorporated opposite the lesion?
 
 For example, let's consider the simplest possible way for an inherited lesion to generate multi-allelism in the next generation.
@@ -269,7 +273,7 @@ Though the lesion would disappear, both _de novo_ alleles would propogate into m
 
 It's also possible for an inherited lesion to generate mutations that appear _biallelic_ in subsequent generations.
 For example, if a lesion templates a #wrong_c during the $P_3 #sym.arrow P_4$ division, but is repaired prior to $P_4 #sym.arrow Z_2 / Z_3$, only the *`T`* and #wrong_c will exist in the F1's mature gametes.
-We believe that this simple model, in which a lesion-containing strand persists for at least four embryonic cell divisions, explains the presence of MAVs in the #vlk dataset.
+We believe that this simple model, in which a lesion-containing strand persists for multiple embryonic cell divisions, explains the presence of MAVs in the #vlk dataset.
 
 == Discussion
 
@@ -287,7 +291,7 @@ The authors concluded that DNA damage — primarily in the form of double-strand
 // The authors speculated that mature _C. elegans_ sperm, which have a highly-compacted chromatin structure, are inaccessible to DNA repair machinery @Marchetti2007-rh.
 // Only after those sperm have fertilized a zygote can their damaged DNA be repaired.
 In the F1 germline, these damaged chromosomes triggered the formation of heterochromatin, preventing error-free mechanisms (like homologous recombination) from repairing DSBs and leading to embryonic lethality in F2s @Wang2023-lg. 
-These results demonstrated that radiation-induced DNA damage persists from parental gametes to fertilized zygotes, and that inherited DNA damage can cause epigenetic changes that significantly impact the viability of future generations.
+These results demonstrated that radiation-induced DNA damage persists from parental gametes to zygotes, and that inherited DNA damage can cause epigenetic changes that significantly impact the viability of future generations.
 Here, we describe a related — but distinct — phenomenon, in which single-nucleotide DNA lesions are themselves inherited from generation to generation, serving as recurrent templates for _de novo_ mutations and generating heritable genetic diversity.
 
 === How likely is gametic mosaicism due to inherited lesions?
@@ -341,24 +345,24 @@ Lesion segregation in the early zygote is therefore stochastic, depending on the
 
 === Missing MAVs due to the duration of lesion segregation and low sequencing depth
 
-If it segregates into a $Z_2$ or $Z_3$ cell and continues to evade repair, a lesion could also create gametic mosaicism by templating incorrect nucleotides during the later stages of germ cell development.
+If it segregates into a $Z_2$ or $Z_3$ cell and continues to evade repair, a lesion could also create gametic mosaicism by templating incorrect nucleotides during the later stages of germ cell development (#link(<fig-s3>)[Supp. Fig. 3b]).
 These "late" MAVs would be present in correspondingly fewer mature gametes, and therefore present in a smaller fraction of the F1's progeny.
 If we were to sequence a small number of pooled F2s, or sequence those pooled F2s to relatively low depth, the MAV might escape detection.
 Indeed, we detected only 91 of 139 MAVs after downsampling the #vlk sequencing data to 30X (*Materials and Methods*).
 
 If a lesion is bypassed by error-prone TLS and repaired in a subsequent cell division, it might generate _de novo_ mutations that appear biallelic in subsequent generations. 
 For example, if a lesion is incorrectly bypassed during the $P_3 #sym.arrow P_4$ cell division, a lesion-mutation duplex would be present in the $P_4$ cell (see inset in @fig-5). 
-But if the lesion is repaired or removed during the next cell cycle, the gametes produced by that worm would only contain two possible alleles, and its offspring would appear to be biallelic (@fig-5).
+But if the lesion is repaired during the next cell cycle, the gametes produced by that worm would only contain two possible alleles, and its offspring would appear to be biallelic (@fig-5).
 Similarly, an incorrect base could be incorporated opposite the lesion during the $P_1$ #sym.arrow $P_2$ (or $P_2$ #sym.arrow $P_3$) division.
-If the strand containing the incorrect base continued to segregate into the $P$ lineage — while the lesion-containing strand segregated into a somatic progenitor — the resulting mutation would be fully-resolved (i.e., the incorrect nucleotide and its complement would be present on both strands) in the $P_4$ cell.
+If the strand containing the incorrect base continued to segregate into the $P$ lineage — while the lesion-containing strand segregated into a somatic progenitor — the resulting mutation would be fully-resolved (i.e., the incorrect nucleotide and its complement would be present on both strands) in the $P_4$ cell (#link(<fig-s3>)[Supp. Fig. 3c]).
 Exactly half of the F1's gametes would possess the incorrect base, and the site would appear to be biallelic among the F2s.
-Thus, we suspect that a substantial fraction of _biallelic_ SNVs observed in the #vlk dataset likely result from inherited lesions.
-The early zygote probably inherits much more damage than is suggested by MAV prevalence.
+Thus, we suspect that a substantial fraction of biallelic SNVs observed in the #vlk dataset likely result from inherited lesions.
+The early zygote probably inherits far more damage than is suggested by MAV prevalence.
 // Because they were either mature gametes or actively undergoing meiosis at the time of genotoxin treatment, many mutagenized sperm and oocytes likely carried unrepaired lesions into the zygote.
 // If those lesions served as templates for error-prone TLS polymerases during embryogenesis, but were subsequently repaired, they would generate apparently biallelic mutations. 
 
 === Missing MAVs due to survivor bias
-MAVs might also be invisible due to the strength of genotoxin treatment. If a P0 animal were treated with an extremely high dose of mutagen, its F2 progeny could exhibit very high embryonic lethality as a consequence of newly homozygous null alleles.
+MAVs might also be invisible due to the strength of genotoxin treatment. If a P0 animal were treated with an extremely high dose of mutagen, its F2 progeny could exhibit very high embryonic lethality as a consequence of newly homozygous loss-of-function alleles.
 If an F1's gametes are mosaic for multiple derived alleles at a given site, fewer F2 progeny provide us with fewer opportunities to observe those "extra" alleles.
 In other words, MAV detection is complicated by survivor bias; high mutagen doses create more lesions, and these lesions might generate multi-allelic variation, but those multiple alleles may not segregate into living offspring.
 Ultimately, then, our ability to detect MAVs depends on at least four distinct factors: 1) the random segregation of lesion-containing strands into germline progenitors, 2) the efficiency of lesion repair in the early embryo (i.e., the duration of lesion persistence), 3) the fidelity of translesion synthesis, and 4) the reproductive success of the F1 and its progeny following mutagen exposure.
@@ -371,8 +375,14 @@ In the span of about two hours, the newly formed #cel zygote undergoes five asyn
 The early embryo is highly sensitive to the timing of these divisions, and cell cycle delays can lead to embryonic lethality @Encalada2000-ju.
 #cel embryos therefore rely on translesion synthesis (TLS) polymerases to bypass DNA damage that might otherwise stall replication forks and activate cell cycle checkpoints @Holway2006-pd @Roerink2012-ow @Kermi2019-bc.
 As a result, inherited lesions may be able to persist for multiple embryonic cell divisions, and each division presents an opportunity for a new, incorrect base to be incorporated.
-We hypothesize that a reliance on TLS for DNA damage bypass makes the early #cel embryo highly susceptible to lesion segregation and the generation of heritable MAVs.  
+We hypothesize that a reliance on TLS for DNA damage bypass makes the early #cel embryo susceptible to lesion segregation and the generation of heritable MAVs.  
 // In worms that have not been treated with genotoxins, it remains to be seen whether endogenous DNA damage is likely to persist, or if damage that accumulates during zygotic genome activation @Butuci2015-xv could cause MAVs, as well.
+
+// We also considered the possibility that "second hit" _de novo_ mutations — a consequence of the background germline mutation rate, rather than error-prone replication of a lesion — could explain the presence of multi-allelic variants. 
+// In #cel, the germline mutation rate is approximately $1 times 10^(-8)$ per base pair, per generation. 
+// Assuming an F1 animal possesses $M = 500$ _de novo_ mutations, the results of mutagenesis in the P0.
+// If that F1 produces $N = 300$ offspring, what is the naive probability that 
+// In #cel, the germline mutation rate per cell division (assuming ~15 cell divisions between the zygote and the next generation) is estimated to be 
 
 
 === Do some mutagens create more persistent lesions?
@@ -398,12 +408,12 @@ In #cel hermaphrodites, spermatogenesis and oogenesis occur in sequence; spermat
 // In early young adults, all sperm cells are therefore mature haploid gametes.
 The P0 worms in #vlk were allowed to recover for 24 hours after treatment with alkylating agents; following this recovery period, F1 progeny were collected within 6 hours @Volkova2020-gt.
 Based on this treatment timeline, we speculate that most F1 offspring were fertilized by gametes that were either a) mature sperm or b) pachytene-stage oocytes at the time of mutagenesis @Jaramillo-Lambert2007-xm.
-Therefore, MAVs probably derive from persistent lesions inherited from both sperm and oocytes, though we suspect that mature sperm are more susceptible to genotoxin treatment. 
+MAVs probably derive from persistent lesions inherited from both sperm and oocytes, though we suspect that mature sperm are more susceptible to genotoxin treatment. 
 
 The timing of genotoxin exposure likely has a significant impact on the likelihood of lesion persistence.
 Wang _et al._ reported embryonic lethality in the offspring of males irradiated at the late L4 stage (when spermatogenesis is complete), but not in the offspring of males irradiated at the late L3 or early L4 stage (when spermatogenesis is ongoing) @Wang2023-lg. 
 This result suggests that repair processes in a gamete progenitor can correct DNA damage relatively quickly. 
-Future experiments, in which male and "feminized" hermaphrodites are separately mutagenized at different life stages, could provide insight into the relative ability of sperm and oocytes to repair DNA lesions caused by alkylating agents.
+Future experiments, in which male and "feminized" hermaphrodites are separately mutagenized at different developmental stages, could provide insight into the relative ability of sperm and oocytes to repair DNA lesions caused by alkylating agents.
 
 // We also note that our proposed model of multi-allelic mutation generation suggests that damage must be repaired within four cell divisions to ensure a lack of multi-allelism. 
 // #cel likely begin activating the zygotic genome by the 4-cell stage, meaning that the worm zygote only relies on maternally-deposited repair machinery for two divisions. 
@@ -428,12 +438,12 @@ Finally, we note that multi-allelic SNVs are not the only kind of multi-allelism
 Here, as a proof of concept, we focused on three alkylating agents that predominantly generate SNVs. 
 Using long-read sequencing technologies, like the PacBio and Oxford Nanopore Technologies platforms, as well as new technologies that enable accurate sequencing in low-complexity regions of the genome, like the Element AVITI platform, we can begin to investigate the myriad consequences of persistent lesions on other kinds of DNA mutation.
 For example, a persistent lesion might template the incorporation of two unique SNV alleles, as well as a small deletion; or an SNV allele and two unique indels; and so on.
-We are excited to continue investigating the role that persistent, transgenerational DNA damage plays in generating inherited genetic diversity.
+We anticipate that future studies will clarify the role of persistent DNA damage in generating inherited genetic diversity.
 
 == Acknowledgments
 
 We thank Drs. Bettina Meier and Anton Gartner for assisting with data access.
-We also thank Dr. Gartner and Dr. Gillian Stanfield for helpful feedback on our initial findings and manuscript drafts. 
+We also thank Dr. Gartner for helpful feedback on our initial findings and a draft of the manuscript. 
 We thank members of the Quinlan Lab for helpful discussions and brainstorming.
 Dr. Aaron Quinlan is supported by award R01HG012252 from the National Institutes of Health (NIH).
 The computational resources used in this study were partially funded by the NIH Shared Instrumentation Grant 1S10OD021644-01A1.
@@ -444,6 +454,7 @@ The computational resources used in this study were partially funded by the NIH 
 No new data were generated as part of this study. 
 All sequencing data are available on the European Nucleotide Archive (study accessions `ERP000975` and `ERP004086`) and all single-nucleotide variant calls are available in VCF format in Supplementary Data File 6 from #vlk @Volkova2020-gt.
 We have distributed a Snakemake @Koster2012-jj pipeline that can be used to reproduce all data processing, statistical analysis, and figure generation, which can be accessed at https://github.com/quinlan-lab/lesion-segregation. 
+Processed data, including filtered SNV mutation calls in each strain, filtered MAVs, and self-contained, interactive Integrative Genomics Viewer reports for each MAV @Robinson2025-gg, are also available at the above GitHub repository.
 
 === Processing sequencing data from Volkova et al. (2020)
 
@@ -502,7 +513,7 @@ After filtering, we retained a total of 68,796 SNVs.
 
 === Identifying multi-allelic variants <sec-identifing-mavs>
 
-At every SNV in a particular strain, we used `pysam` to query the strain's BAM file at the variant position.
+At every SNV in a particular strain, we used `pysam` v0.23.3  (https://github.com/pysam-developers/pysam) to query the strain's BAM file at the variant position.
 We counted the number of sequencing reads that supported a particular single-nucleotide allele at the variant position, excluding the following:
 
 #align(left)[
@@ -521,10 +532,11 @@ We counted the number of sequencing reads that supported a particular single-nuc
 === Calculating the expected number of multi-allelic variants
 
 To determine whether we identified more MAVs than expected given the background rate of Illumina sequencing error and alignment artifacts, we took a simple random sampling approach.
-For a given "focal" strain with $S$ SNV mutations, we randomly sampled a BAM file from the complete set of 2,713 strains (excluding the focal strain and any strains with the same genotype as the focal strain). 
+For a given "focal" strain with $S$ SNV mutations, we randomly sampled a BAM file from the complete set of 2,717 strains (excluding the focal strain and any strains with the same genotype as the focal strain). 
 We then searched for evidence of multi-allelic variants at all $S$ sites using that random strain's reads, as described #link(<sec-identifing-mavs>)[above]. 
 We repeated this process 100 times for every focal strain.
-In each of the 100 trials, we calculated the total number of "spurious" MAVs observed across all strains.
+We considered any non-reference read evidence in a random strain as support for a "spurious" MAV.
+In each of the 100 trials, we calculated the total number of spurious MAVs observed across the alkylation-treated strains.
 
 === Testing for the presence of index hopping
 
@@ -533,7 +545,7 @@ Many of the mutagenized strains in #vlk were barcoded and run in a multiplexed l
 After sequencing, these sample barcodes were used to "demultiplex" the reads, assigning each read to the sample from whom it originated. 
 However, during Illumina sequencing runs, sample indices can occasionally "hop" from one sample to another on a flow cell, meaning that reads from one sample are incorrectly assigned to another sample. 
 To test for the possibility that index hopping could explain the presence of MAVs in our datasets, we iterated over each of the 139 MAVs identified in strains treated with DMS, EMS, and MMS. 
-At each MAV, we searched for evidence of the non-reference alleles in every other strain's alignments (n = 2,713) using `pysam` (https://github.com/pysam-developers/pysam).
+At each MAV, we searched for evidence of the non-reference alleles in every other strain's alignments (n = 2,717) using `pysam` v0.23.3.
 We did not find any evidence that non-reference alleles at MAVs were segregating in other #vlk strains.
 
 ==== Measuring strand bias
@@ -562,38 +574,40 @@ We then compared the count of strand-biased sites in the biallelic and multi-all
     [*multiallelic*], "16", "123",
   )]
 
+\
+
 We observed similar numbers of biallelic and multi-allelic sites with significant strand bias ($chi^2$ $p = 0.37$).
 
-==== Generating a new SNV callset using DeepSomatic
+// ==== Generating a new SNV callset using DeepSomatic
 
-Because our MAV detection pipeline relied on single-nucleotide _de novo_ mutation calls from #vlk, we wanted to ensure that we could replicate our results using an orthogonal SNV callset.
-As in #vlk, we used a somatic variant calling algorithm to identify SNVs present in genotoxin-treated strains and absent from untreated controls. 
-While #vlk used the Cancer Variants through Expectation Maximization (CaVEMan) tool for variant calling, we applied DeepSomatic v1.10.0 @Park2025-gs, a deep-learning program for somatic mutation detection based upon DeepVariant @Poplin2018-dq. 
+// Because our MAV detection pipeline relied on single-nucleotide _de novo_ mutation calls from #vlk, we wanted to ensure that we could replicate our results using an orthogonal SNV callset.
+// As in #vlk, we used a somatic variant calling algorithm to identify SNVs present in genotoxin-treated strains and absent from untreated controls. 
+// While #vlk used the Cancer Variants through Expectation Maximization (CaVEMan) tool for variant calling, we applied DeepSomatic v1.10.0 @Park2025-gs, a deep-learning program for somatic mutation detection based upon DeepVariant @Poplin2018-dq. 
 
-We called SNVs in each strain via Singularity using the following command:
+// We called SNVs in each strain via Singularity using the following command:
 
-```
-singularity exec --cleanenv \
-        -H $SINGULARITY_TMPDIR \
-        -B /usr/lib/locale/:/usr/lib/locale/ \
-          /path/to/deepsomatic.sif \
-          run_deepsomatic \
-              --model_type WGS \
-              --num_shards $threads \
-              --reads_normal /path/to/control.cram \
-              --reads_tumor /path/to/treated.cram \
-              --output_vcf /path/to/output.vcf \
-              --sample_name_tumor $treated_sample_name \
-              --sample_name_normal 'control' \
-              --ref /path/to/ce11.fa \
-              --intermediate_results_dir /path/to/intermediate/dir/
-```
+// ```
+// singularity exec --cleanenv \
+//         -H $SINGULARITY_TMPDIR \
+//         -B /usr/lib/locale/:/usr/lib/locale/ \
+//           /path/to/deepsomatic.sif \
+//           run_deepsomatic \
+//               --model_type WGS \
+//               --num_shards $threads \
+//               --reads_normal /path/to/control.cram \
+//               --reads_tumor /path/to/treated.cram \
+//               --output_vcf /path/to/output.vcf \
+//               --sample_name_tumor $treated_sample_name \
+//               --sample_name_normal 'control' \
+//               --ref /path/to/ce11.fa \
+//               --intermediate_results_dir /path/to/intermediate/dir/
+// ```
 
-We applied similar filters as in #vlk:
+// We applied similar filters as in #vlk:
 
-1. genotype quality (GQ) in the treated sample >= 20
-2. variant cannot be seen in any other sequenced strain
-3. variant cannot overlap a repeat region as defined in the `windowmaskerSdust` UCSC track
+// 1. genotype quality (GQ) in the treated sample >= 20
+// 2. variant cannot be seen in any other sequenced strain
+// 3. variant cannot overlap a repeat region as defined in the `windowmaskerSdust` UCSC track
 
 ==== Downsampling experiments
 
@@ -605,8 +619,8 @@ mosdepth -t $threads \
          $prefix \
          /path/to/input.cram
 ```
-Most strains were sequenced to a genome-wide average of \~80X, but many were sequenced to an average of \~30X.
-Sequencing coverage was highly correlated with the platform on which samples were processed; most strains with high (\~80X) coverage were sequenced on the Illumina HiSeq 2000 platform, while those with lower (\~30X) coverage were sequenced on Illumina HiSeq X Ten.
+Most strains were sequenced to a genome-wide average of \~90X, but many were sequenced to an average of \~30X.
+Sequencing coverage was highly correlated with the platform on which samples were processed; most strains with high coverage were sequenced on the Illumina HiSeq 2000 platform, while those with lower coverage were sequenced on Illumina HiSeq X Ten.
 Because we require at least three reads of support to confidently detect multi-allelic variants (MAVs), increased sequencing depth would likely give us greater power to detect MAVs (especially if the "third" allele was introduced later during gametogenesis, and fewer F2 progeny harbor the allele).
 To test for the effects of both sequencing coverage and sequencing platform on MAV detection, we downsampled every strain's CRAM file to an average of 30X depth using `samtools` (v1.16) @Li2009-ge:
 
@@ -637,7 +651,7 @@ For the purposes of this experiment, we assume that all of the original SNVs ide
 
 #pagebreak()
 
-#bibliography("Paperpile - References - Aug 21.bib", style: "plos")
+#bibliography("Paperpile - References - Aug 25.bib", style: "plos")
 
 #include "supp.typ"
 
