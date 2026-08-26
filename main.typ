@@ -45,19 +45,18 @@
 
 == Abstract
 
-How long does DNA damage last? 
-Exogenous and endogenous mutagens create bulky adducts, chemical modifications, and single- or double-stranded DNA breaks. 
-These lesions might be bypassed by error-prone polymerases or improperly repaired, leaving behind mutations.
-A phenomenon called "lesion segregation," in which DNA lesions evade repair and persist for multiple cell divisions, has been documented in tumors and healthy somatic tissues from mice and humans, respectively. 
-Persistent lesions serve as templates for multiple rounds of error-prone replication, generating multi-allelic variants (MAVs).
-By reanalyzing sequencing data from a large #cel mutagenesis experiment, we observed robust evidence for MAVs at a small fraction (\~0.2%) of mutated sites in strains treated with alkylating agents. 
-Because each strain was derived from a single F1 animal — the offspring of a mutagenized P0 — all mutations should be biallelic. 
-The presence of a third allele implies that a DNA lesion was transmitted to the F1 zygote, evaded repair, and was repeatedly bypassed by error-prone polymerases during embryogenesis and gametogenesis. 
-Gametic mosaicism then manifested as multi-allelism in the sequenced progeny of those F1s. 
-We suspect that many more lesions are inherited than is suggested by MAV prevalence.
-// Unlike prior reports of transgenerational DNA damage, in which inherited lesions trigger epigenetic responses that eventually cause embryonic lethality, 
-Our results demonstrate that inherited DNA lesions serve as durable templates for new, heritable variation in #cel. 
-// Inherited DNA lesions may be an underappreciated source of mosaicism and genetic diversity in humans and other metazoans.
+Exogenous and endogenous mutagens generate a wide variety of DNA lesions, including bulky adducts, chemical modifications, and single- or double-stranded breaks. 
+// If they are bypassed by error-prone polymerases or improperly repaired, these lesions lead to mutations.
+A phenomenon called "lesion segregation," in which lesions evade repair and persist for multiple cell divisions, has recently been documented in tumors and healthy somatic tissues from mice and humans, respectively. 
+Persistent lesions can generate multi-allelic variants (MAVs) by serving as templates for multiple rounds of error-prone replication.
+By reanalyzing data from a large #cel mutagenesis experiment, we observed robust evidence for MAVs at a small fraction (\~0.2%) of mutated sites in the offspring of strains treated with alkylating agents. 
+Because these sequencing data were derived from the progeny of a single F1 animal — itself the offspring of a mutagenized P0 — all mutations should be biallelic. 
+The presence of multi-allelic variation implies that some DNA lesions are transmitted to the F1 zygote, evade repair, and are repeatedly bypassed by error-prone polymerases during embryogenesis. 
+// By segregating unrepaired into germline progenitor cells, lesions can template the incorporation of multiple _de novo_ alleles within the F1 germline.
+// Gametic mosaicism then manifests as multi-allelism in the sequenced progeny of those F1s. 
+We suspect that many more lesions are inherited than is suggested by MAV prevalence, and that a large fraction of biallelic mutations are also caused by inherited lesions.
+Our results demonstrate that DNA lesions serve as durable, transgenerational templates for mutagenesis in #cel. 
+We speculate that lesion segregation in the early embryo may be a source of mosaicism and genetic diversity in humans, as well.
 
 == Introduction
 
@@ -66,8 +65,8 @@ While many lesions are efficiently repaired, others survive long enough to be en
 These high-fidelity polymerases are often unable to replicate across lesions, triggering the recruitment of specialized translesion synthesis (TLS) polymerases @Sale2013-gj @Minocha2026-bv @Waters2009-wc.
 Owing to their unique structural features, including large, accommodating active sites and a lack of exonuclease proofreading abilities, TLS polymerases are capable of synthesizing over DNA adducts, abasic sites, and other lesions that might normally lead to polymerase stalling and replication fork collapse @Gyure2023-ni @Kusumoto2002-re @Haracska2000-ac @Fischhaber2002-rz @Prakash2005-od.
 However, the permissive nature of translesion synthesis comes at a cost.
-While many TLS polymerases are highly specialized — and replicate across their cognate lesions with relatively high fidelity — TLS is more error-prone than synthesis across undamaged DNA @Minocha2026-bv @Matsuda2001-ud @Vaisman2017-jw @Waters2009-wc.
-TLS polymerases may also introduce new mutations downstream from lesions in a process called "collateral mutagenesis" @Poti2022-ms @Spisak2025-pk @Anderson2024-fl.
+While many TLS polymerases are highly specialized and replicate across their cognate lesions with relatively high fidelity, TLS is more error-prone than synthesis across undamaged DNA @Minocha2026-bv @Matsuda2001-ud @Vaisman2017-jw @Waters2009-wc.
+TLS polymerases can also introduce new mutations downstream of lesions in a process called "collateral mutagenesis" @Poti2022-ms @Spisak2025-pk @Anderson2024-fl.
 
 === Lesion segregation and multi-allelic mutations
 
@@ -88,7 +87,7 @@ Most of these strains harbored homozygous loss-of-function (LOF) alleles in gene
 Here, we reanalyze sequencing data from these mutagenesis experiments and find compelling evidence for multi-allelic variants (MAVs) in many strains.
 We are confident that these MAVs are not due to sequencing errors or alignment artifacts.
 Instead, we believe that MAVs arise when a lesion occurs in a parental (P0) gamete, is transmitted to an F1 zygote, and persists  long enough during embryogenesis to serve as a template for the incorporation of multiple _de novo_ alleles. 
-Given the invariant developmental lineage of #cel @Sulston1977-gh @Sulston1983-zz, we estimate that an inherited lesion must persist for at least 5 embryonic F1 cell divisions in order to generate multi-allelism in the gametes of that F1.
+Given the invariant developmental lineage of #cel @Sulston1977-gh @Sulston1983-zz, we estimate that an inherited lesion must persist for at least five embryonic F1 cell divisions in order to generate multi-allelism in the gametes of that F1.
 However, lesions need only segregate unrepaired for a single cell division to generate biallelic _de novo_ mutations in the F1 germline.
 Certain mutagens appear to cause greater levels of multi-allelism than others, though the stochastic nature of post-zygotic lesion segregation and the effects of survivor bias make it difficult to confidently interpret these differences.
 Nevertheless, our results suggest that DNA damage can persist from generation to generation in #cel. 
@@ -142,7 +141,7 @@ We expect these SNVs to be biallelic, as each sequenced population of worms was 
 
 By inspecting aligned sequencing reads at mutated sites in the genotoxin-treated lines, we observed  evidence for numerous multi-allelic variants (MAVs) (@fig-3).
 We found almost a thousand ostensibly biallelic SNVs with at least one read supporting a "third allele," though the number of candidate MAVs declined substantially if we required additional reads as evidence (@fig-3).
-To obtain a high-confidence MAV callset, we required candidate MAVs to be supported by at least 3 sequencing reads, leaving us with 139 MAVs out of 68,796 total SNVs (\~0.2%).
+To obtain a high-confidence MAV callset, we required MAVs to be supported by at least 3 sequencing reads, leaving  139 MAVs out of 68,796 total SNVs (\~0.2%).
 
 The #vlk strains were sequenced with two different Illumina platforms (HiSeq 2000 and HiSeq X Ten).
 Nearly all of the strains processed on the HiSeq X Ten were sequenced to an average of \~30X depth, while those processed on HiSeq 2000 were sequenced to an average of \~90X (#link(<fig-s1>)[Supplementary Figure 1]).
@@ -200,7 +199,7 @@ Because many of the strains in #vlk were barcoded and sequenced in multiplexed I
 We found no evidence that the "extra" alleles at MAVs were present in other strains, indicating that index hopping was unlikely to explain multi-allelism at SNVs.
 Finally, we observed similar levels of strand bias at empirical MAVs and biallelic SNVs ($chi^2$ $p = 0.37$; *Materials and Methods*).
 
-Given the mutation rate per cell division in #cel gametogenesis, 
+// Given the mutation rate per cell division in #cel gametogenesis, 
 
 === All tested alkylating agents create multi-allelism
 
@@ -210,7 +209,7 @@ A substantial fraction of DMS-induced SNVs were multi-allelic, as well (\~0.5%).
 Despite generating the largest number of SNVs overall, EMS generated relatively few MAVs (\~0.05%).
 It is challenging to attribute these differences in MAV enrichment to the characteristics of specific mutagens, however (see *Discussion*). 
 
-We provide a table of all observed MAVs observed in *Supplementary Table 1*, and have deposited interactive, self-contained HTML reports @Robinson2025-gg for each MAV on GitHub.
+We provide a table of all observed MAVs observed in *Supplementary Table 1*, and have deposited interactive, self-contained Integrative Genomics Viewer HTML reports @Robinson2025-gg for each MAV on GitHub.
 // To confirm that our results were not affected by the methods used to call _de novo_ SNVs in #vlk, we also performed the analyses described above with an SNV callset generated using DeepSomatic @Park2025-gs (*Materials and Methods*).
 // Using these updated SNVs, we observed nearly-identical rates of multi-allelism — which were significantly higher than expected based on our random sampling approach — in strains treated with alkylating agents (#link(<fig-s3>)[Supp. Fig. 3]).
 // All other trends, including sequence complexity surrounding empirical and spurious MAVs, strand bias, and so on, were also extremely similar in our analyses using DeepSomatic SNVs.
@@ -257,17 +256,17 @@ Let's first assume that genotoxin treatment occurs at the young adult stage (YA)
 
 Let's next imagine that in the mutagenized P0, a mature, haploid sperm cell harbors a DNA lesion (@fig-5).
 After that sperm cell fertilizes an oocyte, what are the chances its lesion would persist long enough to create multi-allelism in the F1's gametes?
-To answer this question, we can take advantage of the fact that the #cel embryonic lineage is essentially invariant and completely resolved @Sulston1977-gh @Sulston1983-zz.
+To answer this question, we can take advantage of the fact that the #cel embryonic lineage is essentially invariant @Sulston1977-gh @Sulston1983-zz.
 All #cel gametes are derived from a single germline progenitor cell called $P_4$.
 The $P_4$ cell divides to create $Z_2$ and $Z_3$, which localize to the gonad and give rise to all eventual sperm and oocytes @Hubbard2005-ky.
-At minimum, in order to generate multi-allelism, a lesion-containing strand would need to segregate into the $Z_2$ or $Z_3$ cell without being repaired (@fig-5).
 If the lesion segregates into the somatic lineage or undergoes error-free repair prior to the $P_4 #sym.arrow Z_2 / Z_3$ cell division — and never templates the incorporation of an incorrect base — the F1 gametes will only possess a single allele at that site, and any evidence of an inherited lesion will be lost (#link(<fig-s3>)[Supp. Fig. 3a]).
 But what happens if an incorrect base _is_ incorporated opposite the lesion?
 
 For example, let's consider the simplest possible way for an inherited lesion to generate multi-allelism in the next generation.
 First, imagine that the lesion undergoes error-prone translesion synthesis (TLS) and a #wrong_c is incorporated opposite the lesion during the $P_3 #sym.arrow P_4$ division.
 If the lesion is again bypassed by error-prone TLS during the $P_4 #sym.arrow Z_2 / Z_3$ division, both the first and second incorrect bases ( #wrong_c and #wrong_g ) will be present in mature gametes.
-For the sake of example, we assume that error-prone TLS is the mechanism by which mutations are introduced opposite lesions; one could also imagine other ways for _de novo_ mutations to occur, though these processes might result in the lesion being removed. 
+For the sake of example, we assume that error-prone TLS is the mechanism by which mutations are introduced opposite lesions.
+One could also imagine other ways for _de novo_ mutations to occur, though these processes might result in the lesion being removed. 
 For example, during the $P_4$ #sym.arrow $Z_2 / Z_3$ division, nucleotide excision repair machinery might remove the lesion and fill the gap with an incorrect nucleotide.
 Though the lesion would disappear, both _de novo_ alleles would propogate into mature gametes.
 
@@ -280,7 +279,7 @@ We believe that this simple model, in which a lesion-containing strand persists 
 In this analysis, we provide evidence that genotoxin treatment creates DNA lesions that persist from generation to generation in #cel nematodes.
 In line with recent results @Wang2023-lg, we find that DNA damage in a P0 animal can produce a measurable transgenerational phenotype (here, the presence of multi-allelic variation in the progeny of an F1).
 // While we've long known that parental DNA damage is repaired by the early embryo @Generoso1979-oa
-Our work suggests that inherited lesions serve as durable, persistent templates for _de novo_ mutagenesis.
+Our work suggests that inherited lesions serve as durable, persistent templates for _de novo_ mutagenesis in #cel.
 
 === Prior evidence for the transgenerational effects of DNA damage in #cel
 
@@ -345,17 +344,19 @@ Lesion segregation in the early zygote is therefore stochastic, depending on the
 
 === Missing MAVs due to the duration of lesion segregation and low sequencing depth
 
-If it segregates into a $Z_2$ or $Z_3$ cell and continues to evade repair, a lesion could also create gametic mosaicism by templating incorrect nucleotides during the later stages of germ cell development (#link(<fig-s3>)[Supp. Fig. 3b]).
-These "late" MAVs would be present in correspondingly fewer mature gametes, and therefore present in a smaller fraction of the F1's progeny.
+If it segregates into a $Z_2$ or $Z_3$ cell and continues to evade repair, a lesion could also create multi-allelic variants by templating incorrect nucleotides during the later stages of germ cell development (#link(<fig-s3>)[Supp. Fig. 3b]).
+These MAVs would be present in correspondingly fewer mature gametes, and therefore present in a smaller fraction of the F1's progeny.
 If we were to sequence a small number of pooled F2s, or sequence those pooled F2s to relatively low depth, the MAV might escape detection.
 Indeed, we detected only 91 of 139 MAVs after downsampling the #vlk sequencing data to 30X (*Materials and Methods*).
 
-If a lesion is bypassed by error-prone TLS and repaired in a subsequent cell division, it might generate _de novo_ mutations that appear biallelic in subsequent generations. 
+Many lesions likely create _de novo_ mutations that appear biallelic in subsequent generations. 
 For example, if a lesion is incorrectly bypassed during the $P_3 #sym.arrow P_4$ cell division, a lesion-mutation duplex would be present in the $P_4$ cell (see inset in @fig-5). 
 But if the lesion is repaired during the next cell cycle, the gametes produced by that worm would only contain two possible alleles, and its offspring would appear to be biallelic (@fig-5).
 Similarly, an incorrect base could be incorporated opposite the lesion during the $P_1$ #sym.arrow $P_2$ (or $P_2$ #sym.arrow $P_3$) division.
 If the strand containing the incorrect base continued to segregate into the $P$ lineage — while the lesion-containing strand segregated into a somatic progenitor — the resulting mutation would be fully-resolved (i.e., the incorrect nucleotide and its complement would be present on both strands) in the $P_4$ cell (#link(<fig-s3>)[Supp. Fig. 3c]).
 Exactly half of the F1's gametes would possess the incorrect base, and the site would appear to be biallelic among the F2s.
+If they segregate unrepaired for many cell divisions, lesions could also template new mutations during the later stages of gametogenesis.
+These mutations would appear biallelic — and at relatively low variant allele frequency — among the sequenced F2s.
 Thus, we suspect that a substantial fraction of biallelic SNVs observed in the #vlk dataset likely result from inherited lesions.
 The early zygote probably inherits far more damage than is suggested by MAV prevalence.
 // Because they were either mature gametes or actively undergoing meiosis at the time of genotoxin treatment, many mutagenized sperm and oocytes likely carried unrepaired lesions into the zygote.
@@ -420,15 +421,14 @@ Future experiments, in which male and "feminized" hermaphrodites are separately 
 // This implies, however, that #cel oocytes with more defective repair machinery might contribute to an increased likelihood of lesion persistence to (at least) the 4-cell stage. https://pmc.ncbi.nlm.nih.gov/articles/PMC4303375/
 
 
-=== Implications for mammalian _de novo_ mutagenesis
+=== Implications for human _de novo_ mutagenesis
 
 A recent study of human germline _de novo_ mutation (DNM) reported a positive correlation between maternal age and the number of DNMs on paternal haplotypes @Gao2019-yg. 
 This result has been attributed to mutations that occur during early embryogenesis.
 Because the early embryo relies on maternally-deposited machinery to replicate and repair DNA, older oocytes may contribute more defective machinery, leading to elevated rates of post-zygotic mutation on both maternal and paternal haplotypes @Braude1988-hc @Dobson2004-ks @Zhang2009-am @Wong2016-un @Gao2019-yg.
 // Our results demonstrate that in #cel, DNA damage is passed down from P0 gametes to F1 zygotes, providing a pool of lesions that must be repaired during embryonic development.
 Post-zygotic maternal repair of paternal lesions — and its role in generating a wide range of both small and structural _de novo_ mutations — has been studied extensively in mice @Generoso1979-oa @Marchetti2008-xv @Marchetti2015-av, though its contribution to human genetic diversity remains poorly characterized.
-We speculate that inherited DNA damage may be an underappreciated source of heritable _de novo_ mutations in humans.
-// However, it remains to be seen whether endogenous processes (or levels of exogenous mutagens typically countered by human germ cells) generate sufficient levels of DNA lesions.
+We speculate that inherited DNA damage may be an underappreciated source of heritable _de novo_ mutations in humans, particularly if parental gametes are exposed to a mutagen in the weeks or months prior to conception, as suggested previously @Wang2023-lg @Marchetti2008-xv.
 
 
 === What about indels and SVs?

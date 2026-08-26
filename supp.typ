@@ -59,7 +59,7 @@ Single-nucleotide sites are depicted as half-circles; the top half corresponds t
 Half-circles are outlined in red if that strand carries a lesion at that site.
 Half-circles are colored grey if they possess a "reference" (non-mutated) nucleotide at the site, and either green or gold if they possess a non-reference nucleotide.
 Circles are fully colored if a mutation is "fully-resolved" (i.e., double-stranded).
-*a)* If a lesion-containing strand segregates into a somatic progenitor cell prior to the $P_4 #sym.arrow Z_2 / Z_3$ cell division, no gametes will possess a mutation.
+*a)* If a lesion-containing strand segregates into a somatic progenitor cell (or undergoes error-free repair) prior to the $P_4 #sym.arrow Z_2 / Z_3$ cell division, no gametes will possess a mutation.
 *b)* If the lesion templates an incorrect nucleotide (colored in green) during the $P_3 #sym.arrow P_4$ division,  segregates unrepaired into gamete progenitors, and later templates the incorporation of a second incorrect nucleotide, the second _de novo_ mutation (colored in gold) will be present in a comparatively small fraction of mature gametes.
 *c)* If the lesion templates an incorrect nucleotide during an early embryonic cell division, and the incorrect nucleotide continues to segregate into the gamete progenitors (i.e., the $P$ lineage), half of all mature haploid gametes will possess the mutation. ])<fig-s3>
 
