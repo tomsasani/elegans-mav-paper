@@ -14,7 +14,7 @@
   read: path => read(path),
 )
 
-
+#set par.line(numbering: "1")
 
 #let vlk = [Volkova _et al._ (2020)]
 #let cel = [_C. elegans_]
@@ -86,11 +86,11 @@ We are confident that these MAVs are not due to sequencing errors or alignment a
 Instead, we believe that MAVs arise when a lesion occurs in a parental (P0) gamete, is transmitted to an F1 zygote, and persists  long enough during embryogenesis to serve as a template for the incorporation of multiple _de novo_ alleles. 
 Given the invariant developmental lineage of #cel @Sulston1977-gh @Sulston1983-zz, we estimate that an inherited lesion must persist for at least five embryonic F1 cell divisions in order to generate multi-allelism in the gametes of that F1.
 However, lesions need only segregate unrepaired for a single cell division to generate biallelic _de novo_ mutations in the F1 germline.
-Certain mutagens appear to cause greater levels of multi-allelism than others, though the stochastic nature of post-zygotic lesion segregation and the effects of survivor bias make it difficult to confidently interpret these differences.
+We also observed nearby pairs of "incompletely linked" biallelic SNVs, suggesting that lesions undergo error-free synthesis and create collateral downstream mutations.
+Certain mutagens appear to cause greater levels of multi-allelism than others, though the stochastic nature of post-zygotic lesion segregation and the spectra of lesion-induced mutations make it difficult to confidently interpret these differences.
 Nevertheless, our results suggest that DNA damage can persist from generation to generation in #cel. 
 These persistent lesions become potent engines of mutagenesis, influencing the genetic diversity of future generations long after they arise.
 
-// While the presence of sperm-derived DNA damage in the early embryo is not new (https://www.pnas.org/doi/epdf/10.1073/pnas.76.1.435), we demonstrate that the consequences of embryonic repair (or lack thereof) are easily and readily detectable.
 
 == Results
 
@@ -190,7 +190,7 @@ We repeated this process (randomly sampling a different strain's alignments and 
 
 Compared to this null expectation, MAVs occurred far more often than expected by chance (@fig-3\b).
 We observed an average of 3.3 spurious MAVs per random sampling trial, and never observed more than 18 spurious MAVs in a single trial. 
-Even after removing SNVs in annotated low-complexity regions (*Materials and Methods*), we found that spurious MAVs occurred in lower-complexity sequences than "empirical" MAVs (two-sided Kolmogorov-Smirnov $p = 3.0 times 10^(-3)$; #link(<fig-s2>)[Supp. Fig. 2]).
+Even after removing SNVs in annotated low-complexity regions (*Materials and Methods*), we found that spurious MAVs occurred in sequences of lower complexity than "empirical" MAVs (two-sided Kolmogorov-Smirnov $p = 3.0 times 10^(-3)$; #link(<fig-s2>)[Supp. Fig. 2]).
 There was no difference in sequence complexity between empirical MAVs and biallelic SNVs (two-sided KS $p = 0.29$; #link(<fig-s2>)[Supp. Fig. 2]).
 Because many of the strains in #vlk were barcoded and sequenced in multiplexed Illumina runs, we also searched for evidence that "index hopping" (a phenomenon in which reads originating from one sample are incorrectly assigned to another sample during sequencing @Costello2013-kc) could explain the presence of MAVs (*Materials and Methods*).
 We found no evidence that the "extra" alleles at MAVs were present in other strains, indicating that index hopping was unlikely to explain multi-allelism at SNVs.
@@ -220,6 +220,7 @@ We provide a table of all observed MAVs observed in *Supplementary Table 1*, and
   
 ]
 ) <fig-4>
+
 
 === A simple model of transgenerational DNA damage
 
@@ -267,7 +268,65 @@ Though the lesion would disappear, both _de novo_ alleles would propogate into m
 
 It's also possible for an inherited lesion to generate mutations that appear _biallelic_ in subsequent generations.
 For example, if a lesion templates a #wrong_c during the $P_3 #sym.arrow P_4$ division, but is repaired prior to $P_4 #sym.arrow Z_2 / Z_3$, only the *`T`* and #wrong_c will exist in the F1's mature gametes.
+Similarly, if a persistent lesion templates two or more mis-pairing events, but those events generate the same exact mutation type, the next generation will only segregate for two alleles.
 We believe that this simple model, in which a lesion-containing strand persists for multiple embryonic cell divisions, explains the presence of MAVs in the #vlk dataset.
+
+=== Multi-allelic variants co-occur on the same chromosomes
+
+Under our proposed model of embryonic lesion segregation, inherited DNA lesions segregate together — that is, on the same chromosome — into daughter cells during F1 embryogenesis.
+As discussed in a recent analysis of multi-allelism in human cancers (Seplyarskiy), we would therefore predict that MAVs should frequently co-occur on the same chromosome.
+Indeed, among the 23 #cel lines with more than 1 MAV, we observed 17 pairs of intra-line MAVs that occurred on the same chromosome (Supp. Fig. X).
+To derive a null expectation for MAV co-occurrence, we randomly assigned $N$ SNVs in each of these 23 strains (where $N$ is the number of "empirical" MAVs in the strain) to be MAVs.
+Across 1,000 trials, an average of 8.5 randomly-assigned MAVs co-occurred on the same chromosome (empirical $p = 3 times 10^(-3)$; Supp. Fig. X).
+
+=== Evidence for collateral mutagenesis at alkylation lesions
+
+In addition to multi-allelic variants, we observed unexpected allele combinations at pairs of nearby biallelic _de novo_ SNVs (@fig-6).
+
+#figure(
+  image("fig/Figure 6.png", width:90%), caption: 
+  [*Evidence for collateral mutagenesis.*
+  *a)* Diagram of aligned Illumina sequencing reads at a pair of nearby biallelic single-nucleotide variants in `CD0200d`, a line derived from an _xpf-1_ mutant strain treated with 0.4mM MMS. 
+  Sequencing reads are sorted by start position and colored by read orientation (light grey: aligned to the forward strand, dark grey: aligned to the reverse strand). 
+  Reads that support the _de novo_ allele at either site are colored (blue: supporting the _de novo_ allele at the "focal" site, gold: supporting the _de novo_ allele at the second site). 
+  The "focal" site is arbitrarily defined as the first mutation in the pair with respect to the reference coordinates.
+  Legend shows the count of each allele combination in reads aligned to the forward or reverse strand.
+  *b)* A proposed model of error-free synthesis that could produce the read evidence shown in *a)*.
+  Since the two _de novo_ alleles are never observed on the same DNA molecule, we assume they occurred via error-prone lesion bypass on separate chromosomes.
+  If both lesions persist during F1 embryogenesis, they could undergo error-free synthesis, producing daughter chromosomes with neither _de novo_ allele.
+  *c)* Same as *a)*, but showing evidence for two _de novo_ alleles on the same DNA molecule (blue: blue: supporting the _de novo_ allele at the "focal" site, green: supporting the _de novo_ allele at the second site).
+  *d)* A proposed model of collateral mutagenesis that could produce the read evidence shown in *c)*.
+  If a lesion templates both a _de novo_ allele opposite the lesion itself, and a _de novo_ allele at a downstream nucleotide, the second, downstream "collateral" allele will be linked to the first.
+  Assuming collateral mutagenesis is less frequent than error-prone bypass at the focal lesion itself, the collateral mutations will likely be present at lower variant allele frequency (VAF) than the focal mutations.
+  
+]
+)<fig-6>
+
+
+Inspired by observations of "combinatorial" genetic diversity in Aitken _et al._ (2020) @Aitken2020-fy, we first searched for nearby pairs (<= 1,000 bp) of biallelic SNVs within each DMS, EMS, or MMS-treated strain.
+At each pair ($n = 636$ pairs), we extracted sequencing reads that spanned both SNVs and searched for allele combinations that were inconsistent with the haplotypes we'd expect  in the progeny of a single diploid F1 animal.
+// For example, at 12 pairs of nearby SNVs, we found evidence for reads that either 1) support the _de novo_ allele at the first site, 2) support the _de novo_ allele at the second site, or 3) support neither _de novo_ allele (@fig-6\a).
+// Since they never appear on the same DNA molecule, the two nearby _de novo_ alleles almost certainly occurred on separate chromosomes (i.e., derived from independent lesions in the P0 sperm and egg).
+// We therefore refer to these 12 pairs of SNVs as "unlinked."
+// The presence of reads with neither allele suggests that one or both parental lesions were bypassed during F1 embryogenesis without introducing an error (@fig-6\b).
+// If error-free synthesis were equally likely at both lesions, we'd also expect the variant allele frequencies either allele to be, on average, less than 50%.
+// Overall, the distribution of VAFs of mutations in "unlinked" pairs is significantly lower than the distribution for biallelic, unclustered SNVs.
+
+At $n = 11$ pairs of nearby SNVs, we observed reads that unexpectedly supported three unique haplotypes (@fig-6\a).
+Because we always observed the two _de novo_ alleles on the same read, we assume that they originally occurred on the same chromosome.
+The allele combinations depicted in @fig-6\a could reflect a mixture of mutagenic and non-mutagenic bypass over two independent lesions.
+For example, if lesion bypass was always mutagenic at the upstream lesion, while the downstream lesion occasionally underwent error-prone synthesis, we might observe reads with only one of the two _de novo_ alleles.
+However, two features of these paired SNVs suggest that collateral mutagenesis — a phenomenon in which error-prone translesion synthesis (TLS) polymerases extend past a lesion — is the more likely culprit.
+
+First, if these SNV clusters were caused by two independent lesions on the same chromosome, we'd expect error-free synthesis to be equally likely at both lesions.
+Thus, we should observe four possible haplotypes spanning each pair (`1-1`, `0-0`, `1-0`, and `0-1`, if `1` represents the _de novo_ allele and `0` represents the reference allele).
+Instead, we always observed reads that uniquely supported one (but not both) of the two _de novo_ alleles.
+Second, if the allele combinations in @fig-6 were caused by error-free synthesis at one or both lesions, we'd expect the mutation spectra of both mutations to be similar. 
+To test this hypothesis, we assigned the allele with the highest VAF in each pair to be the "focal" allele, and the lower-frequency allele to be "secondary."
+We observed a significant difference in mutation spectrum between "focal" and "secondary" mutations at these sites ($chi^2$ contingency $p = 0$; Supp. Fig. X). 
+For EMS in particular — and in agreement with previous analyses of collateral mutagenesis (@Anderson2024-fl @Spisak2025-pk) — we find that the spectrum of "secondary" mutations is more diffuse than the spectrum of "focal" mutations, which is relatively narrow and more closely matches the expected EMS-derived spectrum.
+This observation suggests that "focal" mutation spectra reflect error-prone lesion bypass, while "secondary" mutation spectra reflect the error profiles of translesion synthesis polymerases at downstream nucleotides.
+
 
 == Discussion
 
@@ -297,47 +356,37 @@ Assuming the lesion evades DNA repair machinery during each cell cycle, there is
 Thus, the probability that a lesion is inherited by the $P_4$ cell (assuming it is not repaired) is simply $0.5^4 = 0.0625$.
 Lesion segregation in the early zygote is therefore stochastic, depending on the vagaries of Mendelian segregation.
 
-// === "Second-hit" germline mutations are unlikely to explain multi-allelism
+=== "Second-hit" germline mutations are unlikely to explain multi-allelism
 
-// We also considered the possibility that MAVs might occur via "second hit" mutations at previously mutated sites.
-// For example, a mutagenized P0 might transmit a _de novo_ single-nucleotide mutation to one of its F1 offspring.
-// If a second _de novo_ mutation (DNM) occurred at that same site in the F1's germline — a consequence of the baseline germline mutation rate, rather than error-prone bypass over a persistent lesion — both _de novo_ alleles might be observed in the F1's progeny. 
-// However, we believe this phenomenon is unlikely to explain the prevalence of MAVs in the #vlk dataset.
+We also considered the possibility that MAVs might occur via "second hit" mutations at previously mutated sites.
+When discussing this possibility, we will refer to two different kinds of mutations that could occur in a mutagenized worm (or in its progeny): lesion-_dependent_ mutations, which arise via error-prone bypass of DNA lesions, and lesion-_independent_ mutations, which are a consequence of the "background" germline _de novo_ mutation rate in a given strain and occur at an approximately uniform rate across the genome, regardless of whether a lesion is present. 
+Overall, we believe that lesion-_independent_ second-hit mutations are very unlikely to explain the preponderance of MAVs in the #vlk dataset for two reasons: 1) lesion-independent germline mutation rates are very low, and 2) even if they do occur, lesion-independent second-hits are unlikely to be detectable in the sequencing data derived from an F1's progeny.
 
-// First, let's consider the naive probability of a "second hit" occurring at a previously mutated site.
-// The single-nucleotide _de novo_ germline mutation rate in #cel is approximately $mu_g = 1 times 10^(-8)$ per base pair, per generation.
-// Assuming a mutagenized P0 transmits $M$ DNMs to an F1, and that F1 produces $N$ offspring, the probability that a second DNM occurs at one of those $M$ sites is simply $P = 1 - (1 - mu_g)^(N times M)$.
-// If $M = 500$ (the median number of DNMs per mutagenized strain) and $N = 300$ (the typical fecundity of a wild-type hermaphrodite), $P = 1.5 times 10^(-3)$.
-// However, this probability only describes the likelihood that a single F2 possesses the "second hit" mutation.
+We begin by addressing the first of these two explanations.
+In wild-type worms, the germline single-nucleotide mutation rate ($mu_("SNV")$) is estimated to be approximately $2.9 times 10^(-9)$ per haploid base pair, per generation (\@saxena). 
+If an F1 produces $N = 300$ F2 progeny (roughly the maximum fecundity of a single hermaphrodite worm), and that F1 already carries $M = 1,000$ heterozygous mutations (roughly the maximum number of _de novo_ alleles we observed in the offspring of any mutagenized strain), we can calculate the naive probability that at least one lesion-independent second-hit would occur among the $2N$ haploid gametes produced by the F1: $P(gt.eq "1 second hit") = 1 - (1 - mu_("SNV"))^(2N\M) = 1.7 times 10^(-3)$. 
+Since we identified a median of 71 _de novo_ SNVs in DMS, EMS, and MMS-treated strains, $P(gt.eq "1 second hit")$ likely  represents an upper bound.
+// Of course, lesion-independent second-hits might occur during F1 embryogenesis or early gametogenesis (like the lesion-_dependent_ second-hit depicted in @fig-5) and manifest as mosaic in multiple F2s.
+// Since $mu_("SNV")$ represents the total mutation rate across the \~15 cell divisions that separate a fertilized zygote from a mature gamete, the probability of an "early" second-hit is even lower than $P(gt.eq "1 second hit")$.
+Now, we can address the second explanation: if a second-hit occurred, would we reliably observe it?
+Assuming the F1 produces 300 F2 offspring, a second-hit mutation in just one F2 would likely be undetectable in the #vlk short-read data, since we require at least 3 reads of support for the "extra allele" at a candidate MAV.
+// Lesion-independent second-hits might occur during F1 embryogenesis or early gametogenesis (like the lesion-_dependent_ second-hit depicted in @fig-5) and manifest as mosaic in multiple F2s.
+// Since $mu_("SNV")$ represents the total mutation rate across the cell divisions that separate a fertilized zygote from a mature gamete, the probability of an early second-hit is even lower than $P(gt.eq "1 second hit")$,
 
-// Each strain's sequencing data were derived from the pooled progeny of a single F1 animal.
-// Thus, in order to observe multiple reads of support for a "third" allele  (#link(<fig-s2>)[Supp. Fig. 2]), that "third" allele would need to be present in many of the F1's offspring.
-// As shown in @fig-5, we hypothesize that error-prone bypass of an inherited lesion could generate multi-allelic mosaicism among the mature gametes of an F1.
-// For a "second hit" mutation to generate a similar level of mosaicism, the mutation would need to occur during gametogenesis in the F1's germline.
+Admittedly, the simple probability calculations above fail to account for two key features of the #vlk dataset. 
+First, we cannot assume that $mu_("SNV") approx 2.9 times 10^(-9)$ in every strain; $mu_("SNV")$ may be higher in strains with loss-of-function mutations in DNA repair or replication genes. 
+As discussed in #vlk, however, nearly all repair-deficient strains have mutation rates similar to wild-type (see Supplementary Note 1 in @Volkova2020-gt, as well as \@meier).
+A notable exception is the MMR-deficient _mlh-1_ strain, which has an SNV mutation rate nearly 100-fold higher than wild-type @Volkova2020-gt. 
+We found six independent MAVs in the offspring of _mlh-1_ mutant strains, raising the possibility that some of these MAVs are a consequence of rare, lesion-independent second hits.
 
+Second, we cannot guarantee that every sequenced animal is a member of the F2 generation. 
+Between the time at which an F1 reproduces and the time at which its progeny are sequenced, it's possible that >1 generations of population expansion have elapsed.
+// However, assuming it is neutral with respect to fitness, a _de novo_ second-hit in a single F2 should not rise to detectable frequency in future generations. 
+As the population of expanded F1 offspring grows with each subsequent generation, so too does the probability of a _de novo_ second-hit in at least one F3 (or even F4) animal.
+However, given the growth of the expanded population, rare second-hits in later generations will manifest at even lower population allele frequencies and likely escape detection, too. 
 
+Finally, the fact that we observe 23 strains with multiple MAVs — which would require lesion-independent second-hits at 2 or more existing mutations — suggests that second-hit mutations are unlikely to explain the majority of detected MAVs.
 
-// Thus, a "second hit" must occur early enough during gametogenesis to manifest in multiple mature gametes.
-// Moreover, we observed many strains with >1 MAVs, and at least one strain with 5.
-// The probability of a "second hit" occurring at more than one site is correspondingly lower.
-// Thus, we believe the most parsimonious explanation for detectable MAVs is the persistence of DNA lesions during F1 development, as described in @fig-5.
-
-// First, let's consider the naive probability of a "second hit" occurring at a previously mutated site.
-// The single-nucleotide _de novo_ germline mutation rate in #cel is approximately $mu_g = 1 times 10^(-8)$ per base pair, per generation.
-// Assuming a mutagenized P0 transmits $M$ DNMs to an F1, and that F1 produces $N$ offspring, the probability that a second DNM occurs at one of those $M$ sites is simply $P = 1 - (1 - mu_g)^(N times M)$.
-// If $M = 500$ (the median number of DNMs per mutagenized strain) and $N = 300$ (the typical fecundity of a wild-type hermaphrodite), $P = 1.5 times 10^(-3)$.
-// However, this probability only describes the likelihood that a single F2 possesses the "second hit" mutation.
-// On average, we observed nearly 8 reads of support for the the "third" allele at multi-allelic sites (#link(<fig-s2>)[Supp. Fig. 2]).  
-// Because the #vlk sequencing data were generated from the pooled progeny of a single F1, that "third" allele would need to be present in many of those progeny.
-// In strains with loss-of-function mutations in DNA repair or replication genes, $mu_g$ might be up to 100 times higher, and $P$ could be closer to $1 - (1 - 100mu_g)^(N times M) = 0.22$.
-// While this probability is much greater, it only describes the likelihood that a single F2 will possess the "second hit" mutation.
-
-// In order to detect a "third" allele in the #vlk sequencing data, the "second hit" would either a) need to occur early enough during gametogenesis to manifest in >1 mature gamete or b) that the F2 with both _de novo_ alleles contributes an unusually high proportion of offspring to the next generation.
-// Moreover, we observed many strains with >1 MAVs, and at least one strain with 5.
-// The probability of a "second hit" occurring at more than one site is correspondingly lower.
-// Thus, we believe the most parsimonious explanation for detectable MAVs is the persistence of DNA lesions during F1 development, as described in @fig-5.
-
-// We might also expect there to be a higher likelihood of second hit mutations in strains with more mutations overall. More opportunities for a second hit. Don't see that.
 
 === Missing MAVs due to the duration of lesion segregation and low sequencing depth
 
@@ -357,12 +406,27 @@ Exactly half of the F1's gametes would possess the incorrect base, and the site 
 Thus, we suspect that a substantial fraction of biallelic SNVs observed in the #vlk dataset likely result from inherited lesions.
 The early zygote probably inherits far more damage than is suggested by MAV prevalence.
 
+// === DNA repair backgrounds that modify lesion persistence
+
+// Small number of samples, but highest number of MAVs seen in strains lacking GG-NER and polymerase $kappa$. #vlk suggest that NER repairs alkylating damage, and without polk-1 (which is pretty good at bypassing in an error free manner), other error-prone TLS polymerase are used for bypass.
+// ```
+// We postulate that in the absence of Pol κ, the bypass of alkylated adenines has to be achieved by other, error-prone TLS polymerases, leading to increased T > M mutagenesis, particularly in a TpTpT context.
+// ```
 
 === Missing MAVs due to survivor bias
 MAVs might also be invisible due to the strength of genotoxin treatment. If a P0 animal were treated with an extremely high dose of mutagen, its F2 progeny could exhibit very high embryonic lethality as a consequence of newly homozygous loss-of-function alleles.
 If an F1's gametes are mosaic for multiple derived alleles at a given site, fewer F2 progeny provide us with fewer opportunities to observe those "extra" alleles.
 In other words, MAV detection is complicated by survivor bias; high mutagen doses create more lesions, and these lesions might generate multi-allelic variation, but those multiple alleles may not segregate into living offspring.
 Ultimately, then, our ability to detect MAVs depends on at least four distinct factors: 1) the random segregation of lesion-containing strands into germline progenitors, 2) the efficiency of lesion repair in the early embryo (i.e., the duration of lesion persistence), 3) the fidelity of translesion synthesis, and 4) the reproductive success of the F1 and its progeny following mutagen exposure.
+
+=== Missing MAVs due to narrow mutation spectra
+
+The spectrum of lesion-dependent mutations could also mask the detection of multi-allelic variants.
+For example, error-prone synthesis across EMS lesions almost always creates G:A #sym.arrow C:T mutations @Volkova2020-gt.
+Under our proposed model of lesion segregation in the early embryo (@fig-5), a pervasive EMS lesion could template the incorporation of incorrect nucleotides during multiple cell divisions; however, we'd expect each of those events to resolve into the same mutation type (G:A #sym.arrow C:T).
+Thus, even if an lesion segregates for multiple cell divisions and templates the incorporation of multiple independent mutations, it might not be detectable as an MAV in the progeny of that F1.
+We suspect that the "narrow" spectrum of EMS-induced mutations reduces our ability to detect MAVs at EMS lesions.
+On the other hand, DMS and MMS generate a much more "diffuse" mutation spectrum @Volkova2020-gt; if recurrent error-prone bypass of DMS and MMS lesions is more likely to incorporate different nucleotides, we would expect to find more MAVs in the offspring of worms treated with those mutagens.
 
 
 === What mechanisms likely lead to multi-allelism?
@@ -385,13 +449,14 @@ We hypothesize that a reliance on TLS for DNA damage bypass makes the early #cel
 Compared to a null expectation, we found that certain mutagens led to a greater enrichment of MAVs than others.
 For example, despite causing the highest number of mutations (@fig-2), EMS treatment led to a relatively modest enrichment of MAVs.
 Without additional experimental data, it is difficult to conclusively say whether genotoxins like DMS and MMS are more potent engines of multi-allelism or create longer-lasting DNA lesions.
-As discussed above, our ability to detect MAVs relies on a combination of factors: the chance segregation of lesion-containing strands into germline progenitors, the efficiency of embryonic DNA repair, and the lethality induced by a mutagen itself.
+As discussed above, our ability to detect MAVs relies on a combination of factors: the chance segregation of lesion-containing strands into germline progenitors, the efficiency of embryonic DNA repair, the spectrum of mutations introduced opposite lesions, and the lethality induced by a mutagen itself.
 Mutagens like EMS almost exclusively create C:G #sym.arrow T:A mutations, and often generate premature stop codons, strong loss-of-function variants, and null alleles @Kutscher2014-ei @Flibotte2010-an.
 EMS mutagenesis may therefore prove more lethal to F2 embryos, limiting our ability to sequence the full complement of _de novo_ alleles present in the offspring of an EMS-treated P0.
 While we likely failed to observe many of these large-effect alleles due to survivor bias (any worms with lethal null alleles were not sequenced), we did find that EMS-derived SNVs occurred at more conserved nucleotides in the #cel genome (#link(<fig-s4>)[Supp. Fig. 4]).
 
 Moreover, our analysis in this manuscript deals only with single-nucleotide mutations; the mutagens we analyzed also create small numbers of insertions, deletions, and structural variants @Volkova2020-gt.
 Certain mutagens are more likely to generate null alleles via these types of mutations, potentially leading to even greater F2 lethality and a reduced ability to detect MAVs.
+Since DMS, EMS, and MMS are all alkylating agents, we suspect that survivor bias has a very small effect on MAV detection; however, it may prevent us from detecting a limited number of MAVs in the #vlk data. 
 
 === Implications for sex-biased mutagenesis
 
@@ -433,6 +498,7 @@ We anticipate that future studies will clarify the role of persistent DNA damage
 We thank Drs. Bettina Meier and Anton Gartner for assisting with data access.
 We also thank Dr. Gartner for helpful feedback on our initial findings and a draft of the manuscript. 
 We thank members of the Quinlan Lab for helpful discussions and brainstorming.
+Finally, we thank two anonymous reviewers who provided very constructive feedback that significantly improved the manuscript.
 Dr. Aaron Quinlan is supported by award R01HG012252 from the National Institutes of Health (NIH).
 The computational resources used in this study were partially funded by the NIH Shared Instrumentation Grant 1S10OD021644-01A1.
 
